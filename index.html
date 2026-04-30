@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MAN Huzaifa Website.com</title>
+
+<!-- FAVICON -->
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="shortcut icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+
+<meta name="description" content="MAN Huzaifa Website - The ultimate AI Prompt Studio with Smart Chat Assistant."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="bg-animate"></div>
+<canvas id="bg-canvas"></canvas>
+
+<!-- Header -->
+<header class="app-header">
+  <div class="logo">
+    <svg class="ai-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="url(#grad1)" />
+      <defs>
+        <linearGradient id="grad1" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#a855f7" />
+          <stop offset="1" stop-color="#f59e0b" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="logo-text">MAN <em>Huzaifa Website</em></span>
+  </div>
+  <div class="header-actions">
+    <button class="btn-ghost" id="btn-favorites">
+      ♥ Favorites <span class="fav-count" id="fav-count">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="app-container">
+  <div class="workspace-grid">
+    <section class="panel panel-input">
+      <div class="panel-header">
+        <h1 class="panel-title" id="panel-title-text">AI Prompt Studio</h1>
+        <p class="panel-subtitle" id="panel-subtitle-text">Experience the future of cinematic prompt engineering.</p>
+      </div>
+
+      <div class="input-tabs">
+        <button class="tab active" data-tab="text">Text Input</button>
+        <button class="tab" data-tab="upload">File Upload</button>
+        <button class="tab" data-tab="chat">AI Chat ✨</button>
+        <button class="btn-clear" id="btn-clear" title="Clear All Text">🗑 Clear</button>
+      </div>
+
+      <div class="tab-content">
+        <!-- Text Input Section -->
+        <div class="tab-panel active" id="tab-text">
+          <textarea id="script-textarea" placeholder="Describe your vision here..."></textarea>
+          <button class="btn-primary main-action" id="btn-analyse">Analyse Script ✨</button>
+        </div>
+
+        <!-- File Upload Section -->
+        <div class="tab-panel" id="tab-upload">
+          <div class="upload-zone" id="drop-zone">
+            <div class="upload-icon">📄</div>
+            <p>Drag script here or <span>Browse</span></p>
+            <input type="file" id="file-input" hidden accept=".txt">
+          </div>
+          <p id="file-info" class="file-info hidden"></p>
+        </div>
+
+        <!-- AI Chatbot Section -->
+        <div class="tab-panel" id="tab-chat">
+          <div class="chat-container">
+            <div class="chat-messages" id="chat-messages">
+              <div class="msg bot">Welcome! I am your MAN Multi-lingual AI. Select your language and click the mic to start.</div>
+            </div>
+            <div class="chat-input-wrap">
+              <select id="chat-lang" class="chat-select">
+                <option value="en-US">English</option>
+                <option value="ur-PK">Urdu</option>
+                <option value="hi-IN">Hindi</option>
+              </select>
+              <button id="btn-chat-mic" class="btn-mic" title="Voice Input">🎤</button>
+              <input type="text" id="chat-input" placeholder="Say something...">
+              <button id="btn-chat-send">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analysis-card hidden" id="step-analysis">
+        <div class="stats-row">
+          <div class="stat-item"><span class="stat-label">Words</span><span class="stat-value" id="stat-words">0</span></div>
+          <div class="stat-item"><span class="stat-label">Est. Scenes</span><span class="stat-value" id="stat-scenes">0</span></div>
+        </div>
+        <p class="scene-msg" id="scene-msg"></p>
+      </div>
+    </section>
+
+    <section class="panel panel-results">
+      <div class="panel-header">
+        <h2 class="panel-title">Configuration</h2>
+      </div>
+
+      <div class="settings-group" id="step-settings">
+        <div class="setting-item"><label>Visual Style</label><div class="chips-container" id="chips-style"></div></div>
+        <div class="setting-item"><label>Camera Shot</label><div class="chips-container" id="chips-camera"></div></div>
+        <div class="setting-item"><label>Cinematic Mood</label><div class="chips-container" id="chips-mood"></div></div>
+        
+        <div class="setting-item">
+          <label>Aspect Ratio</label>
+          <div class="chips-container" id="chips-ratio"></div>
+        </div>
+
+        <div class="setting-item">
+          <label>Lines per Scene</label>
+          <select id="lines-per-scene" class="app-select">
+            <option value="1">1 Line per Scene</option>
+            <option value="2" selected>2 Lines per Scene</option>
+            <option value="3">3 Lines per Scene</option>
+            <option value="4">4 Lines per Scene</option>
+            <option value="5">5 Lines per Scene</option>
+            <option value="6">6 Lines per Scene</option>
+            <option value="7">7 Lines per Scene</option>
+            <option value="8">8 Lines per Scene</option>
+            <option value="9">9 Lines per Scene</option>
+            <option value="10">10 Lines per Scene</option>
+          </select>
+        </div>
+
+        <div class="setting-item row">
+          <div class="col"><label>Quantity</label><div class="counter"><button id="count-dec">−</button><input type="number" id="prompt-count" value="10" readonly><button id="count-inc">+</button></div></div>
+          <div class="col"><label>Ref Photo</label><div class="ref-drop" id="ref-drop"><span>+ Add</span><input type="file" id="ref-img-input" hidden accept="image/*"></div></div>
+        </div>
+
+        <button class="btn-primary" id="btn-generate">Generate Prompts</button>
+      </div>
+
+      <div class="results-container hidden" id="step-results">
+        <div class="results-header">
+          <span id="results-count">0 generated</span>
+          <div class="results-actions"><button id="btn-copy-all">Copy All</button><button id="btn-download">Download</button></div>
+        </div>
+        <div id="loading" class="loading-state hidden"><div class="spinner"></div><p>AI is processing...</p></div>
+        <div class="prompts-list" id="prompts-list"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <svg class="ai-icon footer-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="url(#grad2)" />
+        <defs>
+          <linearGradient id="grad2" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#a855f7" />
+            <stop offset="1" stop-color="#f59e0b" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="footer-title">MAN Huzaifa <em>Website</em></span>
+    </div>
+    <div class="mission-box">
+      <h3 style="color:var(--text); margin-bottom:15px; font-family:'Fraunces', serif;">The Professional AI Prompt Studio</h3>
+      <p><strong>Integrity Hub Huzaifa</strong> is a state-of-the-art AI-driven platform specifically engineered for cinematic storytellers, professional filmmakers, and digital artists. Our primary goal is to provide a seamless bridge between a raw script and its high-quality visual representation. By utilizing cutting-edge prompt engineering algorithms, we enable users to generate precise, style-consistent, and atmospheric prompts for various AI art engines.</p>
+      <p style="margin-top:15px;"><strong>Our Vision:</strong> We strive to become the global standard for creative visualization, empowering every individual to bring their most complex imaginations to life with professional-grade cinematic quality. Whether it's a 3D Cartoon style or a gritty Hyper-realistic shot, our platform ensures your creative vision is never compromised.</p>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 MAN Huzaifa Website | Designed for the Next Generation of Creators
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay hidden" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><h3>Saved Prompts</h3><button id="modal-close">✕</button></div>
+    <div class="modal-body" id="favorites-list"></div>
+    <div class="modal-footer"><button class="btn-primary" id="btn-download-favs">Download</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
